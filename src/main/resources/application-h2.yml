@@ -1,0 +1,18 @@
+## 备用 H2 文件模式 profile - 仅在不能使用 PostgreSQL 时启用
+## 启用方式：SPRING_PROFILES_ACTIVE=h2  或者  --spring.profiles.active=h2
+## 注意：H2 不支持 pgvector，启用本 profile 后 RAG 知识库功能不可用
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/app;AUTO_SERVER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+      path: /h2-console

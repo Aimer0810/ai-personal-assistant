@@ -1,0 +1,73 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-stacktrace: always
+
+ai:
+  provider:
+    base-url: ${AI_BASE_URL:https://api.deepseek.com}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:deepseek-chat}
+    temperature: 0.7
+
+agent:
+  max-iterations: 5
+  tool-timeout-seconds: 10
+
+weather:
+  qweather:
+    api-key: ${QWEATHER_API_KEY:}
+
+search:
+  bocha:
+    api-key: ${BOCHA_API_KEY:}
+
+jwt:
+  secret: ${JWT_SECRET:please-change-me-to-a-long-random-string-at-least-32-bytes-aaaaaaaa}
+  expiration-hours: 168
+
+embedding:
+  provider:
+    base-url: ${EMBEDDING_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    api-key: ${DASHSCOPE_API_KEY:}
+    model: ${EMBEDDING_MODEL:text-embedding-v3}
+    dimensions: ${EMBEDDING_DIMENSIONS:1024}
+
+knowledge:
+  chunk-size: 500
+  chunk-overlap: 60
+  max-upload-mb: 20
+  retrieve-top-k: 5
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/aiassistant}
+    driver-class-name: org.postgresql.Driver
+    username: ${POSTGRES_USER:aiassistant}
+    password: ${POSTGRES_PASSWORD:aiassistant_dev_pwd}
+    hikari:
+      connection-timeout: 10000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: false
+    open-in-view: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 5s
+      password: ${REDIS_PASSWORD:}
+      lettuce:
+        pool:
+          enabled: true
+          max-active: 8
+          max-idle: 8
+          min-idle: 0

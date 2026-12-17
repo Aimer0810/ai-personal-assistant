@@ -1,0 +1,14 @@
+.env
+target/
+node_modules/
+dist/
+.superpowers/
+*.log
+.idea/
+*.iml
+.vscode/
+
+# local dev database (H2)
+data/*.db
+.data/
+.workbuddy/

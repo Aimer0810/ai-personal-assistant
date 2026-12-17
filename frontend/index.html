@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 个人助手</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app"></div>
+  <!-- 高德地图 JS API 2.0（需要替换为你的 Key） -->
+  <script>
+    window._AMapSecurityConfig = { securityJsCode: '6d9ad9f4213cb705829d7b15088c5978' }
+  </script>
+  <script src="https://webapi.amap.com/maps?v=2.0&key=45eedd268a1ef09394b2fc36c7fc3994&plugin=AMap.PlaceSearch,AMap.Driving,AMap.Walking,AMap.Transfer,AMap.Geolocation,AMap.AutoComplete,AMap.Geocoder"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
