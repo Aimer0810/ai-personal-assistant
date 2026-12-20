@@ -11,8 +11,6 @@
       <CalculatorPage v-if="view === 'calculator'" />
       <WeatherPage   v-if="view === 'weather'" />
       <MapPage       v-if="view === 'map'" />
-      <DailyDigest   v-if="view === 'digest'"   @go-subscribe="view = 'subscribe'" />
-      <SubscribeManage v-if="view === 'subscribe'" />
     </main>
   </div>
 </template>
@@ -27,8 +25,6 @@ import SearchPage from './components/SearchPage.vue'
 import CalculatorPage from './components/CalculatorPage.vue'
 import WeatherPage from './components/WeatherPage.vue'
 import MapPage from './components/MapPage.vue'
-import DailyDigest from './components/DailyDigest.vue'
-import SubscribeManage from './components/SubscribeManage.vue'
 import LoginView from './components/LoginView.vue'
 import { getStoredUser, getToken, logout } from './services/auth.js'
 import { useChatStore } from './stores/chatStore.js'

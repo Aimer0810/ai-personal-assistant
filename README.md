@@ -1,6 +1,6 @@
 # 灵枢 AI — 基于大语言模型的主动式个人助手系统
 
-一个具备 Agent 工具调用能力的个人 AI 助手：多轮对话、原生 Function Calling、SSE 流式回复、RAG 知识库检索、联网搜索、天气/计算/时间工具、每日摘要订阅推送，配套深色玻璃拟态风格的工作台前端。
+一个具备 Agent 工具调用能力的个人 AI 助手：多轮对话、原生 Function Calling、SSE 流式回复、RAG 知识库检索、联网搜索、天气/计算/时间工具，配套深色玻璃拟态风格的工作台前端。
 
 - 后端：Java 17 + Spring Boot 3.5.0（Maven Wrapper）
 - 前端：Vue 3 + Vite 6 + Pinia + axios + marked + highlight.js
@@ -20,7 +20,6 @@
 | 计算器 | exp4j 表达式求值（加减乘除、乘方、括号、sqrt/abs/sin/cos/log 等） |
 | 时间 | 当前日期时间 |
 | 地图 | 高德地图 JS API（周边搜索、路线规划等） |
-| 每日摘要与订阅 | 订阅管理、每日 08:00 定时生成摘要并通过订阅推送；支持手动立即推送 `POST /api/push/now` |
 | 账号体系 | 注册/登录，BCrypt 密码哈希 + JWT（默认有效期 168 小时） |
 
 内置 Agent 工具（`com.aiassistant.tool.impl`）：`get_current_time`、`calculator`、`get_weather`、`web_search`、`knowledge_search`。新增工具只需实现 `Tool` 接口并加 `@Component`，`ToolRegistry` 会自动发现。
@@ -41,7 +40,6 @@
 │   ├── agent/                  # ReActLoop、ModelClient、上下文持有
 │   ├── tool/                   # Tool 接口、注册中心与各工具实现
 │   ├── rag/                    # 文本抽取、切分、Embedding、pgvector 存储与检索
-│   ├── push/                   # 订阅与定时推送
 │   ├── security/               # JWT 过滤器、当前用户解析
 │   ├── config/                 # AI、Agent、安全、Web、Redis 配置
 │   ├── entity/ repository/     # JPA 实体与仓库
@@ -49,7 +47,7 @@
 ├── src/main/resources/
 │   ├── application.yml         # 默认配置（PostgreSQL + Redis）
 │   └── application-h2.yml      # H2 备用 profile
-├── frontend/                   # Vue 3 前端（页面：首页/对话/知识库/搜索/计算器/天气/地图/摘要/订阅）
+├── frontend/                   # Vue 3 前端（页面：首页/对话/知识库/搜索/计算器/天气/地图）
 ├── docs/superpowers/           # 设计与计划文档
 ├── .env.template               # 环境变量模板（复制为 .env 后填写）
 └── data/                       # 本地 H2 数据库文件（已 gitignore）
@@ -161,9 +159,6 @@ VITE_API_TARGET=http://localhost:8081 npx vite --port 5173
 | GET | `/api/kb/documents` | 文档列表 | 需要 |
 | DELETE | `/api/kb/documents/{id}` | 删除文档 | 需要 |
 | GET | `/api/kb/search?q=` | 知识库检索 | 需要 |
-| GET/POST/DELETE/PUT | `/api/subscriptions`、`/api/subscribe`、`/api/subscribe/{id}`、`/api/subscribe/{id}/toggle` | 订阅管理 | 需要 |
-| GET | `/api/summaries` | 摘要列表 | 需要 |
-| POST | `/api/push/now` | 立即推送一次 | 需要 |
 
 \* `SecurityConfig` 中 `/api/chat/**` 与 `/api/tools` 当前为 `permitAll()`，其余 `/api/**` 需携带 `Authorization: Bearer <token>`。
 
@@ -188,7 +183,6 @@ SSE 事件：`message`（文本增量）、`tool_call`、`tool_result`、`error`
 
 **配置行为**
 - Agent 单次对话最多 5 轮工具调用（`agent.max-iterations`），单工具超时 10 秒（`agent.tool-timeout-seconds`）。
-- 定时推送 cron 为每天 08:00（`PushScheduler`）。
 - `EMBEDDING_DIMENSIONS` 必须与数据库 `kb_chunks.embedding` 列维度一致（默认 1024）；更换 Embedding 模型时需同步重建该表，否则检索失败。
 - 时区按服务器本地时区（当前开发环境 GMT+8）。
 - `application.yml` 默认开启 `ddl-auto: update`，生产环境请改为 `validate` 并配合迁移脚本。
