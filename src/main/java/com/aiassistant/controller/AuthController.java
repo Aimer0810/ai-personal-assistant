@@ -20,6 +20,10 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody Map<String, String> body) {
+        // Registration is closed unless ALLOW_REGISTRATION=true is set in the environment.
+        if (!"true".equalsIgnoreCase(System.getenv("ALLOW_REGISTRATION"))) {
+            return ResponseEntity.status(403).body(Map.of("error", "注册已关闭"));
+        }
         try {
             return ResponseEntity.ok(authService.register(
                     body.get("username"), body.get("password"), body.get("nickname")));

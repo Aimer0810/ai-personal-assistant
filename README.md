@@ -82,6 +82,7 @@ cp .env.template .env
 | `DASHSCOPE_API_KEY` | 否* | Embedding API Key；不填则 RAG 索引/检索不可用 |
 | `EMBEDDING_MODEL` / `EMBEDDING_DIMENSIONS` | 否 | 默认 `text-embedding-v3` / `1024`，需与已建向量表维度一致 |
 | `JWT_SECRET` | 生产必填 | 至少 32 字节的随机字符串，不填用内置开发默认值（不安全） |
+| `ALLOW_REGISTRATION` | 否 | 设为 `true` 才允许注册；缺失或其他值 `/api/auth/register` 返回 403（注册完账号后建议关闭） |
 | `POSTGRES_URL` / `POSTGRES_USER` / `POSTGRES_PASSWORD` | 方式 A | 默认 `jdbc:postgresql://localhost:5432/aiassistant` / `aiassistant` / `aiassistant_dev_pwd` |
 | `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` | 否 | 预留，当前版本不依赖 |
 | 前端地图 Key | 前端 | 高德 JS API Key 与 `securityJsCode` 在 `frontend/index.html` 中，需替换为自己的 |
@@ -172,7 +173,8 @@ SSE 事件：`message`（文本增量）、`tool_call`、`tool_result`、`error`
 - `.env` 已被 gitignore，**不要提交**任何真实密钥。若曾把 Key 写入模板或历史提交，视为已泄露并立即到对应平台轮换。
 - `frontend/index.html` 中硬编码了高德地图 Key 与 `securityJsCode`，属于浏览器端可见信息，请替换为自己的并在控制台配置域名白名单。
 - `JWT_SECRET` 有开发默认值，部署到公网前必须通过环境变量覆盖。
-- `/api/chat/**` 与 `/api/tools` 未做鉴权，公网部署前建议收紧。
+- 除登录/注册外，`/api/**`（含 `/api/chat/**`、`/api/tools`）均需 Bearer Token 访问；注册接口默认关闭，需 `ALLOW_REGISTRATION=true` 才可用。
+- Embedding 接口兼容 OpenAI 协议：部分服务商（如硅基流动 `BAAI/bge-m3`）不接受 `dimensions` 参数，服务会自动去掉该参数重试并校验返回维度是否等于 `EMBEDDING_DIMENSIONS`。
 - 知识库上传有大小限制（单文件 20MB，multipart 上限 25MB），但仍建议对外网开放前增加类型与内容校验。
 
 **运行环境**

@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 import java.time.Duration;
 import java.util.*;
@@ -24,6 +25,8 @@ public class EmbeddingService {
     private final String model;
     private final int dimensions;
     private final boolean enabled;
+    /** 部分兼容接口（如硅基流动 bge-m3）不接受 dimensions 参数，首次被拒后改用模型默认维度。 */
+    private volatile boolean omitDimensions = false;
 
     public EmbeddingService(@Value("${embedding.provider.base-url}") String baseUrl,
                             @Value("${embedding.provider.api-key:}") String apiKey,
@@ -57,27 +60,45 @@ public class EmbeddingService {
         if (!enabled) throw new IllegalStateException("Embedding 未启用，请配置 EMBEDDING_API_KEY");
         List<float[]> all = new ArrayList<>(texts.size());
         for (int i = 0; i < texts.size(); i += BATCH_SIZE) {
-            List<String> sub = texts.subList(i, Math.min(i + BATCH_SIZE, texts.size()));
-            all.addAll(callApi(sub));
+            List<float[]> sub = callApi(texts.subList(i, Math.min(i + BATCH_SIZE, texts.size())));
+            all.addAll(sub);
         }
         return all;
     }
 
-    private List<float[]> callApi(List<String> texts) {
+    private JsonNode postEmbedding(List<String> texts, boolean includeDimensions) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("model", model);
         body.put("input", texts);
-        body.put("dimensions", dimensions);
+        if (includeDimensions) {
+            body.put("dimensions", dimensions);
+        }
         body.put("encoding_format", "float");
+        return client.post()
+                .uri("/embeddings")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(body)
+                .retrieve()
+                .bodyToMono(JsonNode.class)
+                .timeout(Duration.ofSeconds(30))
+                .block();
+    }
+
+    private List<float[]> callApi(List<String> texts) {
         try {
-            JsonNode resp = client.post()
-                    .uri("/embeddings")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .bodyValue(body)
-                    .retrieve()
-                    .bodyToMono(JsonNode.class)
-                    .timeout(Duration.ofSeconds(30))
-                    .block();
+            JsonNode resp;
+            try {
+                resp = postEmbedding(texts, !omitDimensions);
+            } catch (WebClientResponseException e) {
+                if (!omitDimensions && e.getStatusCode().value() == 400) {
+                    log.warn("Embedding 接口拒绝 dimensions 参数（{}），改用模型默认维度并校验；body={}",
+                            e.getStatusCode(), abbreviate(e.getResponseBodyAsString()));
+                    omitDimensions = true;
+                    resp = postEmbedding(texts, false);
+                } else {
+                    throw e;
+                }
+            }
             if (resp == null || !resp.has("data")) {
                 throw new RuntimeException("Embedding 返回为空: " + resp);
             }
@@ -88,6 +109,10 @@ public class EmbeddingService {
             sorted.sort(Comparator.comparingInt(n -> n.path("index").asInt()));
             for (JsonNode n : sorted) {
                 JsonNode embArr = n.get("embedding");
+                if (embArr.size() != dimensions) {
+                    throw new IllegalStateException("Embedding 维度不匹配: 模型返回 " + embArr.size()
+                            + " 维，配置为 " + dimensions + " 维（检查 EMBEDDING_DIMENSIONS 与 kb_chunks.embedding 列）");
+                }
                 float[] vec = new float[embArr.size()];
                 for (int j = 0; j < embArr.size(); j++) vec[j] = (float) embArr.get(j).asDouble();
                 out.add(vec);
@@ -97,5 +122,11 @@ public class EmbeddingService {
             log.error("Embedding API call failed: {}", e.getMessage());
             throw new RuntimeException("Embedding 调用失败: " + e.getMessage(), e);
         }
+    }
+
+    private static String abbreviate(String s) {
+        if (s == null) return "";
+        String t = s.replaceAll("\\s+", " ").trim();
+        return t.length() > 200 ? t.substring(0, 200) + "..." : t;
     }
 }
