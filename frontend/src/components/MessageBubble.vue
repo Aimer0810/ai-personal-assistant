@@ -83,4 +83,11 @@ const rendered = computed(() => props.message.content ? marked.parse(props.messa
 
 @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes typingBounce { 0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+
+@media (max-width: 700px) {
+  .message-wrapper { max-width: 92%; }
+  .message-bubble { padding: 11px 14px; border-radius: 16px; }
+  .markdown-body :deep(pre) { padding: 12px; border-radius: 10px; font-size: 12px; }
+  .markdown-body :deep(table) { display: block; overflow-x: auto; white-space: nowrap; }
+}
 </style>

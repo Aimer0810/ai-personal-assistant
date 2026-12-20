@@ -150,4 +150,20 @@ async function calculate() {
 .hist-item:hover { background: var(--bg-secondary); }
 .hist-expr { color: var(--text-secondary); font-family: var(--font-mono); }
 .hist-result { color: var(--accent); font-weight: 600; }
+
+@media (max-width: 700px) {
+  .page { padding: 16px 12px 24px; }
+  .page-header { padding: 16px 14px; margin-bottom: 16px; }
+  .page-header h2 { font-size: 18px; }
+  .header-icon { width: 38px; height: 38px; }
+  .display { min-height: 72px; padding: 14px 16px; }
+  .display-expr { font-size: 20px; }
+  .display-result { font-size: 26px; }
+  .btn { padding: 12px 0; min-height: 44px; }
+  .btn-grid { gap: 5px; }
+  .expr-row input, .go-btn { min-height: 44px; }
+  .expr-row input { min-width: 0; }
+  .go-btn { flex-shrink: 0; white-space: nowrap; padding: 10px 14px; }
+  .hist-item { padding: 10px; }
+}
 </style>

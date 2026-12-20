@@ -59,6 +59,11 @@ html,
 body,
 #app {
   height: 100vh;
+  height: 100dvh;
+}
+
+#app {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 body {
@@ -70,6 +75,8 @@ body {
     var(--bg-primary);
   color: var(--text-primary);
   overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -200,6 +207,15 @@ a:focus-visible {
 .stagger-3 { animation-delay: 0.15s; }
 .stagger-4 { animation-delay: 0.20s; }
 .stagger-5 { animation-delay: 0.25s; }
+
+@media (max-width: 700px) {
+  /* iOS focusses inputs with font-size < 16px will zoom the page */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

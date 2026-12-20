@@ -1,11 +1,11 @@
 <template>
   <div class="chat-page">
-    <aside class="session-bar" :class="{ collapsed: barCollapsed }">
+    <aside class="session-bar" :class="{ collapsed: barCollapsed, 'mobile-open': drawerOpen }">
       <div class="bar-header">
-        <button class="collapse-btn" @click="barCollapsed = !barCollapsed">
+        <button class="collapse-btn" @click="toggleSidebar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline v-if="!barCollapsed" points="11 17 6 12 11 7"/><polyline v-else points="13 7 18 12 13 17"/></svg>
         </button>
-        <button v-if="!barCollapsed" class="new-btn" @click="store.createSession()">
+        <button v-if="!barCollapsed" class="new-btn" @click="newSession">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           <span>新建对话</span>
         </button>
@@ -17,7 +17,7 @@
           <TransitionGroup name="sess">
             <div v-for="sess in store.sessions" :key="sess.id"
                  class="session-item" :class="{ active: sess.id === store.currentSessionId, editing: editingId === sess.id }"
-                 @click="store.switchSession(sess.id)">
+                 @click="selectSession(sess.id)">
               <span class="dot"></span>
               <input v-if="editingId === sess.id" v-model="editTitle" class="rename-input"
                      @keydown.enter="saveRename(sess)" @keydown.escape="editingId = null" @click.stop ref="renameRef" />
@@ -48,7 +48,18 @@
       </template>
     </aside>
 
+    <div v-if="drawerOpen" class="drawer-backdrop" @click="drawerOpen = false"></div>
+
     <div class="chat-main">
+      <div class="mobile-topbar">
+        <button class="topbar-btn" type="button" aria-label="打开会话列表" @click="openDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="topbar-title">对话</span>
+        <button class="topbar-btn" type="button" aria-label="新建对话" @click="newSession">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
       <ChatWindow />
       <MessageInput />
     </div>
@@ -63,10 +74,37 @@ import { useChatStore } from '../stores/chatStore.js'
 
 const store = useChatStore()
 const barCollapsed = ref(false)
+const drawerOpen = ref(false)
 const editingId = ref(null)
 const editTitle = ref('')
 const renameRef = ref(null)
 const theme = ref('light')
+
+function isMobile() { return window.matchMedia('(max-width: 820px)').matches }
+
+function toggleSidebar() {
+  if (isMobile()) {
+    if (!drawerOpen.value) barCollapsed.value = false
+    drawerOpen.value = !drawerOpen.value
+  } else {
+    barCollapsed.value = !barCollapsed.value
+  }
+}
+
+function openDrawer() {
+  barCollapsed.value = false
+  drawerOpen.value = true
+}
+
+function selectSession(id) {
+  store.switchSession(id)
+  if (isMobile()) drawerOpen.value = false
+}
+
+function newSession() {
+  store.createSession()
+  if (isMobile()) drawerOpen.value = false
+}
 
 function startRename(sess) { editingId.value = sess.id; editTitle.value = sess.title; nextTick(() => renameRef.value?.focus?.()) }
 function saveRename(sess) { if (editTitle.value.trim()) store.renameCurrentSession(sess.id, editTitle.value.trim()); editingId.value = null }
@@ -140,8 +178,61 @@ onMounted(() => { const saved = document.documentElement.getAttribute('data-them
 }
 .theme-btn:hover { background: var(--bg-secondary); color: var(--text-primary); }
 .clear-btn:hover { background: var(--danger-soft); color: var(--danger); }
-.chat-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.chat-main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .sess-enter-active { transition: all 0.3s ease; }
 .sess-leave-active { transition: all 0.2s ease; }
 .sess-enter-from, .sess-leave-to { opacity: 0; transform: translateX(-8px); }
+
+.mobile-topbar,
+.drawer-backdrop { display: none; }
+
+@media (max-width: 820px) {
+  .session-bar {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 70;
+    width: min(300px, 84vw);
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    border-radius: 0 18px 18px 0;
+    box-shadow: var(--shadow-xl);
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .session-bar.collapsed { width: min(300px, 84vw); }
+  .session-bar.mobile-open { transform: translateX(0); }
+
+  .drawer-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 65;
+    background: rgba(2, 6, 23, 0.62);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  }
+
+  .mobile-topbar {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    padding: 8px 10px; border-bottom: 1px solid var(--border-color);
+    background: var(--bg-sidebar);
+    -webkit-backdrop-filter: var(--backdrop-blur); backdrop-filter: var(--backdrop-blur);
+  }
+  .topbar-title { flex: 1; text-align: center; font-size: 14px; font-weight: 700; color: var(--text-primary); }
+  .topbar-btn {
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid var(--border-color); background: var(--bg-card);
+    color: var(--text-secondary);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    transition: all var(--transition);
+  }
+  .topbar-btn:active { background: var(--accent-soft); color: var(--accent); }
+  .act-btn { width: 36px; height: 36px; align-items: center; justify-content: center; padding: 0; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .act-btn { display: inline-flex; }
+}
+
+@media (max-width: 700px) {
+  .collapse-btn { width: 40px; height: 40px; }
+  .new-btn { padding: 10px 12px; }
+  .session-item { padding: 10px 8px; }
+  .theme-btn, .clear-btn { padding: 10px; }
+  .bar-footer { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+}
 </style>

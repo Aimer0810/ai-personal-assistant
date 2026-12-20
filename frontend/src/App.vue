@@ -68,10 +68,10 @@ onBeforeUnmount(() => window.removeEventListener('auth:logout', handleAuthLogout
 
 <style scoped>
 .app-container {
-  display: flex; height: 100vh; position: relative; overflow: hidden;
+  display: flex; height: 100%; position: relative; overflow: hidden;
 }
 .main-area {
-  flex: 1; display: flex; min-width: 0; position: relative; z-index: 1;
+  flex: 1; display: flex; min-width: 0; position: relative; z-index: 12;
   overflow: hidden;
 }
 </style>

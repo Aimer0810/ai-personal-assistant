@@ -118,4 +118,15 @@ onMounted(() => {
 
 .scroll-fade-enter-active, .scroll-fade-leave-active { transition: opacity 0.2s; }
 .scroll-fade-enter-from, .scroll-fade-leave-to { opacity: 0; }
+
+@media (max-width: 700px) {
+  .chat-window { padding: 14px 12px; }
+  .landing { padding: 24px 4px 20px; }
+  .landing-header { margin-bottom: 22px; }
+  .landing-title { font-size: 22px; }
+  .landing-subtitle { font-size: 13px; }
+  .feature-grid { grid-template-columns: 1fr; gap: 8px; margin-bottom: 20px; }
+  .card-hint { opacity: 1; }
+  .messages-list { gap: 14px; }
+}
 </style>

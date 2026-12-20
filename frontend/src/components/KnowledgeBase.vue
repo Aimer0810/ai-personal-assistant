@@ -235,4 +235,21 @@ onBeforeUnmount(stopPolling)
   transition: all var(--transition);
 }
 .delete-btn:hover { background: var(--danger-soft); color: var(--danger); }
+
+@media (max-width: 700px) {
+  .kb { padding: 16px 12px 24px; }
+  .page-header { padding: 16px 14px; margin-bottom: 16px; }
+  .page-header h2 { font-size: 18px; }
+  .header-icon { width: 38px; height: 38px; }
+  .upload-zone { padding: 26px 14px; }
+  .search-zone { margin-top: 20px; }
+  .search-input-row button { padding: 10px 14px; }
+  .search-input-row input { min-width: 0; }
+  .doc-list { margin-top: 22px; }
+  .doc-item { padding: 10px 12px; gap: 10px; }
+  .delete-btn { width: 40px; height: 40px; }
+  .doc-meta { flex-wrap: wrap; gap: 4px 12px; }
+  .hit-head { gap: 8px; }
+  .hit-card { padding: 12px; }
+}
 </style>

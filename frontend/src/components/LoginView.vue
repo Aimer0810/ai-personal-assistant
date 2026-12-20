@@ -141,4 +141,22 @@ input::placeholder { color: var(--text-tertiary); }
 
 @keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+.login-wrap {
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+
+@media (max-width: 480px) {
+  .login-card { padding: 26px 18px; border-radius: 16px; }
+  .brand { margin-bottom: 20px; }
+  .tabs { margin-bottom: 18px; }
+  .tab { padding: 11px; }
+  input { padding: 13px 14px; }
+  .submit { padding: 14px; min-height: 46px; }
+}
+
+@media (max-height: 620px) {
+  .login-wrap { align-items: flex-start; }
+}
 </style>

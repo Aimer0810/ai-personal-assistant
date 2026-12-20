@@ -278,4 +278,22 @@ onMounted(loadSubs)
 .list-leave-active { transition: all 0.2s ease; }
 .list-enter-from { opacity: 0; transform: translateX(-12px); }
 .list-leave-to { opacity: 0; transform: translateX(12px); }
+
+@media (max-width: 700px) {
+  .sub-manage { padding: 16px 12px 32px; }
+  .page-header { padding: 18px 16px 16px; margin-bottom: 20px; }
+  .header-content { flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+  .header-left { gap: 10px; }
+  .page-title { font-size: 19px; }
+  .header-stat { flex-direction: row; align-items: baseline; gap: 6px; padding: 8px 12px; }
+  .stat-num { font-size: 22px; }
+  .add-row { flex-wrap: wrap; gap: 8px; }
+  .add-input { flex: 1 1 100%; min-height: 44px; }
+  .add-btn { flex: 1 1 100%; justify-content: center; min-height: 44px; }
+  .sub-item { flex-wrap: wrap; gap: 10px; padding: 12px; }
+  .sub-actions { width: 100%; justify-content: flex-end; }
+  .act-btn { padding: 8px 12px; min-height: 40px; }
+  .push-btn { padding: 14px 12px; }
+  .topic-chip { padding: 10px 14px; }
+}
 </style>

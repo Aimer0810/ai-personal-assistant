@@ -236,4 +236,17 @@ async function doSearch() {
 .empty-state p { font-size: 14px; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 700px) {
+  .page { padding: 16px 12px 24px; }
+  .page-header { padding: 16px 14px; margin-bottom: 16px; }
+  .page-header h2 { font-size: 18px; }
+  .header-icon { width: 38px; height: 38px; }
+  .input-row { gap: 8px; }
+  .input-row input { min-width: 0; }
+  .search-btn { padding: 12px 14px; min-height: 44px; }
+  .result-card { padding: 14px; }
+  .result-card-raw { padding: 14px; }
+  .empty-state { padding: 36px 12px; }
+}
 </style>

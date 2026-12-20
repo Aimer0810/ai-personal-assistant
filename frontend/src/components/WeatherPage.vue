@@ -178,4 +178,17 @@ onMounted(() => { autoLocateWeather() })
 .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 700px) {
+  .page { padding: 16px 12px 24px; }
+  .page-header { padding: 16px 14px; margin-bottom: 16px; }
+  .page-header h2 { font-size: 18px; }
+  .header-icon { width: 38px; height: 38px; }
+  .input-row { flex-wrap: wrap; gap: 8px; }
+  .input-row input { flex: 1 1 0; min-width: 0; }
+  .locate-btn { width: 44px; height: 44px; }
+  .query-btn { flex: 1 0 100%; justify-content: center; min-height: 44px; }
+  .result-card { padding: 14px; }
+  .chip { padding: 10px 16px; }
+}
 </style>

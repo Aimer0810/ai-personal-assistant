@@ -489,4 +489,37 @@ const cards = [
     text-align: left;
   }
 }
+
+@media (max-width: 480px) {
+  .home {
+    padding: 12px 10px 20px;
+  }
+
+  .hero-panel {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+
+  .hero-copy h1 {
+    font-size: 26px;
+  }
+
+  .status-grid,
+  .cards-grid {
+    gap: 10px;
+  }
+
+  .status-card {
+    padding: 14px;
+  }
+
+  .section-head h2 {
+    font-size: 19px;
+  }
+
+  .feat-card {
+    min-height: 160px;
+    padding: 16px;
+  }
+}
 </style>

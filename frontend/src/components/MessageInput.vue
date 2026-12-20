@@ -5,7 +5,7 @@
         ref="inputRef"
         v-model="text"
         class="input-textarea"
-        placeholder="输入消息... (Enter 发送 · Shift+Enter 换行)"
+        :placeholder="placeholder"
         rows="1"
         :disabled="store.isStreaming"
         @keydown.enter.exact.prevent="send"
@@ -34,6 +34,9 @@ import { useChatStore } from '../stores/chatStore.js'
 const store = useChatStore()
 const text = ref('')
 const inputRef = ref(null)
+const placeholder = window.matchMedia('(max-width: 700px)').matches
+  ? '输入消息...'
+  : '输入消息... (Enter 发送 · Shift+Enter 换行)'
 
 function send() {
   if (!text.value.trim()) return
@@ -83,4 +86,11 @@ function autoResize() {
 .send-btn.active:hover { background: var(--accent-hover); transform: scale(1.05); }
 .stop-btn { background: var(--danger); color: #fff; }
 .stop-btn:hover { transform: scale(1.05); }
+
+@media (max-width: 700px) {
+  .input-container { padding: 0 10px 10px; }
+  .message-input { padding: 6px 6px 6px 12px; gap: 8px; border-radius: 14px; }
+  .input-textarea { padding: 8px 0; min-height: 36px; }
+  .send-btn, .stop-btn { width: 44px; height: 44px; }
+}
 </style>

@@ -288,4 +288,20 @@ onMounted(async () => {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.08); opacity: 0.7; }
 }
+
+@media (max-width: 700px) {
+  .daily-digest { padding: 16px 12px 32px; }
+  .digest-header { padding: 18px 16px 16px; margin-bottom: 18px; }
+  .header-content { flex-wrap: wrap; gap: 12px; }
+  .header-left { gap: 10px; }
+  .digest-title { font-size: 19px; }
+  .header-date { padding: 8px 12px; }
+  .date-day { font-size: 22px; }
+  .card-main { padding: 14px; gap: 10px; }
+  .card-left { gap: 10px; }
+  .card-top-row { flex-wrap: wrap; gap: 6px 10px; }
+  .articles-panel { padding: 4px 12px 14px; }
+  .article-item { padding: 10px 8px; gap: 10px; }
+  .empty { padding: 48px 16px; }
+}
 </style>

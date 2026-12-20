@@ -319,4 +319,57 @@ const items = [
     padding: 8px;
   }
 }
+
+@media (max-width: 700px) {
+  .nav-rail {
+    width: 60px;
+    margin: 8px 0 8px 8px;
+    border-radius: 16px;
+  }
+
+  .brand {
+    padding: 10px 6px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    font-size: 16px;
+  }
+
+  .nav-section {
+    padding: 8px 6px;
+    gap: 4px;
+  }
+
+  .nav-item {
+    min-height: 44px;
+    padding: 8px;
+  }
+
+  .active-line {
+    left: 2px;
+  }
+
+  .nav-bottom {
+    padding: 8px 6px;
+    gap: 6px;
+  }
+
+  .user-row {
+    padding: 6px;
+    border-radius: 12px;
+  }
+
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logout-btn {
+    min-height: 44px;
+    padding: 8px;
+  }
+}
 </style>

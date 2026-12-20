@@ -602,4 +602,33 @@ onBeforeUnmount(() => {
   background: var(--danger-soft); color: var(--danger); font-size: 13px;
   box-shadow: var(--shadow-md);
 }
+
+@media (max-width: 700px) {
+  .top-bar { top: 8px; width: calc(100% - 16px); }
+  .search-wrap { gap: 6px; padding: 5px 6px 5px 10px; }
+  .search-wrap input { min-width: 0; font-size: 14px; }
+  .btn-search { padding: 8px 12px; min-height: 36px; }
+  .btn-locate { width: 38px; height: 38px; flex-shrink: 0; }
+  .city-picker { width: min(220px, calc(100vw - 32px)); }
+  .city-item { padding: 10px 12px; }
+
+  .route-panel { top: 96px; left: 8px; right: 8px; width: auto; }
+  .panel-body { max-height: 56vh; overflow-y: auto; }
+  .suggest-list { max-height: 36vh; left: 18px; right: 0; }
+  .route-modes { gap: 6px; }
+  .mode-btn { min-height: 38px; }
+  .btn-plan { min-height: 42px; }
+
+  .nearby-bar {
+    bottom: 10px; max-width: calc(100% - 16px);
+    padding: 6px 10px; overflow-x: auto;
+    justify-content: flex-start; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nearby-bar::-webkit-scrollbar { display: none; }
+  .nearby-label { flex-shrink: 0; }
+  .nearby-btn { flex-shrink: 0; padding: 8px 12px; }
+
+  .map-error { top: 108px; width: calc(100% - 24px); text-align: center; }
+}
 </style>
